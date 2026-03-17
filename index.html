@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="株式会社Enfel｜素質、環境、そして経済。多角的なアプローチで、個人と企業の持続的な成長を支援する総合コンサルティングパートナー。" />
+  <title>株式会社Enfel</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS カスタムプロパティ（変数）
+    ============================================================ */
+    :root {
+      --color-primary:     #f59e0b;
+      --color-primary-dk:  #d97706;
+      --color-primary-lt:  #fef3c7;
+      --color-dark:        #0f172a;
+      --color-dark-2:      #1e293b;
+      --color-dark-3:      #334155;
+      --color-mid:         #64748b;
+      --color-light:       #f8fafc;
+      --color-white:       #ffffff;
+      --font-sans:         'Noto Sans JP', 'Inter', sans-serif;
+      --radius-lg:         1.5rem;
+      --radius-xl:         2rem;
+      --shadow-card:       0 4px 24px rgba(0,0,0,0.07);
+      --shadow-card-hover: 0 16px 48px rgba(0,0,0,0.14);
+      --transition:        0.3s ease;
+    }
+
+    /* ============================================================
+       リセット & ベース
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-light);
+      color: var(--color-dark);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ============================================================
+       ユーティリティ
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-top: 0.375rem;
+    }
+
+    /* スクロールアニメーション */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ============================================================
+       ナビゲーション
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.75rem 0;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ロゴ */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+    .nav-logo-icon {
+      width: 2.5rem; height: 2.5rem;
+      background: var(--color-dark);
+      border-radius: 0.625rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon span {
+      color: var(--color-primary);
+      font-weight: 800;
+      font-size: 1.25rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-logo-text {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--color-white);
+      transition: color var(--transition);
+    }
+    #navbar.scrolled .nav-logo-text { color: var(--color-dark); }
+
+    /* デスクトップリンク */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      transition: color var(--transition);
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: var(--color-primary);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--color-primary); }
+    .nav-links a:hover::after { width: 100%; }
+    #navbar.scrolled .nav-links a { color: var(--color-mid); }
+    #navbar.scrolled .nav-links a:hover { color: var(--color-primary); }
+
+    /* ハンバーガー */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--color-white);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+    #navbar.scrolled .nav-toggle span { background: var(--color-dark); }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* モバイルメニュー */
+    .nav-mobile {
+      display: none;
+      position: absolute;
+      top: 100%; left: 0;
+      width: 100%;
+      background: var(--color-white);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      border-top: 1px solid #e2e8f0;
+      padding: 1.25rem 0;
+    }
+    .nav-mobile.open { display: block; }
+    .nav-mobile ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .nav-mobile ul li a {
+      display: block;
+      padding: 0.875rem 2rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-dark);
+      transition: color var(--transition);
+    }
+    .nav-mobile ul li a:hover { color: var(--color-primary); }
+
+    /* ============================================================
+       ヒーローセクション
+    ============================================================ */
+    #home {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.45;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        var(--color-dark) 0%,
+        rgba(15,23,42,0.85) 50%,
+        rgba(15,23,42,0.3) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      padding: 8rem 0 6rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      color: var(--color-white);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--color-primary);
+    }
+
+    .hero-desc {
+      font-size: 1.0625rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.85;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      background: var(--color-primary);
+      color: var(--color-dark);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      border-radius: 100px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.8s forwards;
+    }
+    .hero-cta:hover {
+      background: var(--color-primary-dk);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245,158,11,0.4);
+    }
+    .hero-cta svg { transition: transform var(--transition); }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    /* ヒーロー下部の装飾ライン */
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.2s forwards;
+    }
+    .hero-scroll-hint span {
+      font-size: 0.625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    /* ============================================================
+       代表メッセージセクション
+    ============================================================ */
+    #about {
+      padding: 7rem 0;
+      background: var(--color-white);
+    }
+
+    .about-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .quote-card {
+      background: var(--color-primary-lt);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-xl);
+      padding: 2.5rem 3rem;
+      margin: 3rem auto;
+      max-width: 600px;
+      position: relative;
+    }
+
+    .quote-icon {
+      position: absolute;
+      top: -1.25rem;
+      left: 2rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      color: var(--color-primary);
+      opacity: 0.35;
+    }
+
+    .quote-main {
+      font-size: clamp(1.25rem, 3vw, 1.625rem);
+      font-weight: 900;
+      font-style: italic;
+      color: var(--color-dark);
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .quote-sub {
+      font-size: 0.9375rem;
+      color: var(--color-mid);
+    }
+
+    .about-body {
+      font-size: 1.0625rem;
+      color: var(--color-mid);
+      line-height: 2;
+      text-align: left;
+    }
+
+    .about-body p + p { margin-top: 1.75rem; }
+
+    .about-signature {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .about-signature .label {
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-mid);
+      margin-bottom: 0.5rem;
+    }
+    .about-signature .name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--color-dark);
+    }
+
+    /* ============================================================
+       事業内容セクション
+    ============================================================ */
+    #services {
+      padding: 7rem 0;
+      background: var(--color-light);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--color-white);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-xl);
+      padding: 2.5rem 2rem;
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 0;
+      background: var(--color-primary);
+      transition: height 0.4s ease;
+      border-radius: 0 0 4px 0;
+    }
+    .service-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-6px);
+      border-color: #fde68a;
+    }
+    .service-card:hover::before { height: 100%; }
+
+    .service-icon-wrap {
+      width: 4rem; height: 4rem;
+      background: var(--color-primary-lt);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      transition: background var(--transition);
+    }
+    .service-card:hover .service-icon-wrap {
+      background: var(--color-primary);
+    }
+    .service-icon-wrap svg {
+      width: 2rem; height: 2rem;
+      color: var(--color-primary);
+      transition: color var(--transition);
+    }
+    .service-card:hover .service-icon-wrap svg {
+      color: var(--color-dark);
+    }
+
+    .service-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 0.875rem;
+      transition: color var(--transition);
+    }
+    .service-card:hover .service-title { color: var(--color-primary-dk); }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--color-mid);
+      line-height: 1.85;
+    }
+
+    /* ============================================================
+       会社概要セクション
+    ============================================================ */
+    #company {
+      padding: 7rem 0;
+      background: var(--color-dark);
+      color: var(--color-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .company-deco {
+      position: absolute;
+      top: 0; right: 0;
+      width: 35%;
+      height: 100%;
+      background: rgba(245,158,11,0.04);
+      transform: skewX(-10deg) translateX(10%);
+      pointer-events: none;
+    }
+
+    .company-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .company-info .section-title { color: var(--color-white); }
+
+    .company-table {
+      margin-top: 2.5rem;
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .company-table tr {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .company-table tr:last-child { border-bottom: none; }
+    .company-table th {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-mid);
+      text-align: left;
+      padding: 1.25rem 1rem 1.25rem 0;
+      width: 7rem;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+    .company-table td {
+      font-size: 1rem;
+      color: var(--color-white);
+      padding: 1.25rem 0;
+      vertical-align: top;
+    }
+    .company-table td .address-icon {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.375rem;
+    }
+    .company-table td .address-icon svg {
+      width: 1rem; height: 1rem;
+      color: var(--color-primary);
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+    }
+
+    /* マップカード */
+    .map-card {
+      background: var(--color-dark-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    }
+
+    .map-embed {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: none;
+      display: block;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    .map-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .map-footer svg {
+      width: 1.25rem; height: 1.25rem;
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+    .map-footer span {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    /* ============================================================
+       フッター
+    ============================================================ */
+    footer {
+      background: var(--color-dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2.5rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+    .footer-logo-icon {
+      width: 2rem; height: 2rem;
+      background: var(--color-dark-2);
+      border-radius: 0.5rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .footer-logo-icon span {
+      color: var(--color-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .footer-logo-text {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--color-white);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-copy {
+      font-size: 0.8125rem;
+      color: var(--color-mid);
+    }
+
+    /* ============================================================
+       キーフレームアニメーション
+    ============================================================ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.1); }
+    }
+
+    /* ============================================================
+       レスポンシブ
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .company-grid  { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      .hero-content { padding: 7rem 0 5rem; }
+      .hero-title   { font-size: clamp(2rem, 8vw, 3rem); }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .about-body { text-align: center; }
+
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .quote-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       ナビゲーション
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+
+        <!-- ロゴ -->
+        <a href="#home" class="nav-logo" onclick="smoothScroll(event,'home')">
+          <div class="nav-logo-icon"><span>E</span></div>
+          <span class="nav-logo-text">株式会社Enfel</span>
+        </a>
+
+        <!-- デスクトップリンク -->
+        <ul class="nav-links">
+          <li><a href="#home"     onclick="smoothScroll(event,'home')">TOP</a></li>
+          <li><a href="#about"    onclick="smoothScroll(event,'about')">PHILOSOPHY</a></li>
+          <li><a href="#services" onclick="smoothScroll(event,'services')">SERVICES</a></li>
+          <li><a href="#company"  onclick="smoothScroll(event,'company')">COMPANY</a></li>
+        </ul>
+
+        <!-- ハンバーガーボタン -->
+        <button class="nav-toggle" id="navToggle" aria-label="メニューを開く">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <!-- モバイルメニュー -->
+      <div class="nav-mobile" id="navMobile">
+        <ul>
+          <li><a href="#home"     onclick="smoothScroll(event,'home')">TOP</a></li>
+          <li><a href="#about"    onclick="smoothScroll(event,'about')">PHILOSOPHY</a></li>
+          <li><a href="#services" onclick="smoothScroll(event,'services')">SERVICES</a></li>
+          <li><a href="#company"  onclick="smoothScroll(event,'company')">COMPANY</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       ヒーローセクション
+  ============================================================ -->
+  <header id="home">
+    <div class="hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80"
+        alt="オフィスの背景"
+        loading="eager"
+      />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-eyebrow">UNLOCK POTENTIAL, SHAPE THE FUTURE</p>
+
+        <h1 class="hero-title">
+          人の可能性を拓き、<br />
+          <em>ビジネスの未来</em>を創る。
+        </h1>
+
+        <p class="hero-desc">
+          素質、環境、そして経済。<br />
+          多角的なアプローチで、個人と企業の持続的な成長を支援する<br />
+          総合コンサルティングパートナー。
+        </p>
+
+        <a href="#services" class="hero-cta" onclick="smoothScroll(event,'services')">
+          事業内容を見る
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       代表メッセージ（PHILOSOPHY）
+  ============================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+
+        <div class="reveal">
+          <span class="section-label">Philosophy</span>
+          <h2 class="section-title">代表メッセージ</h2>
+        </div>
+
+        <div class="quote-card reveal reveal-delay-2">
+          <!-- 引用符アイコン -->
+          <svg class="quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+          </svg>
+          <p class="quote-main">"全ての原点は人にある"</p>
+          <p class="quote-sub">私たちは、個々の資質を活かした社会の構築を目指しています。</p>
+        </div>
+
+        <div class="about-body reveal reveal-delay-3">
+          <p>
+            現代社会において、ビジネスの成功は単なる数字の積み上げだけではありません。
+            「人」が持つ本来の素質を理解し、それを活かせる「環境」を整え、適切な「戦略」を立てること。
+          </p>
+          <p>
+            株式会社Enfelは、素質論、風水鑑定、そして多岐にわたる実業を通じて培ったノウハウを結集し、
+            クライアントの皆様が持つ真の力を引き出すための一助となることを使命としています。
+          </p>
+          <p>
+            北海道札幌の地から、世界に通ずる豊かさと価値を創造し続ける。
+            それが私たちの歩みです。
+          </p>
+        </div>
+
+        <div class="about-signature reveal reveal-delay-4">
+          <p class="label">Representative Director</p>
+          <p class="name">代表取締役　西陰 敏晴</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       事業内容（SERVICES）
+  ============================================================ -->
+  <section id="services">
+    <div class="container">
+
+      <div class="services-header reveal">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title">事業内容</h2>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- 素質論セミナー -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3 class="service-title">素質論セミナー</h3>
+          <p class="service-desc">
+            人間関係の根本を紐解き、個人の能力を最大限に引き出すための理論を学びます。
+            自己理解と他者理解を深め、円滑なコミュニケーションを支援します。
+          </p>
+        </div>
+
+        <!-- 広告・営業代行 -->
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="service-title">広告・営業代行</h3>
+          <p class="service-desc">
+            企業の価値を最大化するプロモーション戦略を提案。
+            確実な販路拡大とブランド認知向上のための実行部隊として事業をバックアップします。
+          </p>
+        </div>
+
+        <!-- 風水鑑定 -->
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </div>
+          <h3 class="service-title">風水鑑定・コンサルティング</h3>
+          <p class="service-desc">
+            環境学としての風水に基づき、オフィスや住居のエネルギーを最適化。
+            ビジネスの成功や人生の繁栄をサポートする空間づくりと関連商品の販売を行います。
+          </p>
+        </div>
+
+        <!-- 結婚相談所 -->
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <h3 class="service-title">結婚相談所の運営</h3>
+          <p class="service-desc">
+            「縁」を大切に、理想のパートナー探しをトータルサポート。
+            個々の素質を見極めたマッチングで、豊かな人生の土台となる家庭づくりを応援します。
+          </p>
+        </div>
+
+        <!-- 飲食店経営 -->
+        <div class="service-card reveal reveal-delay-5">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+              <path d="M7 2v20"></path>
+              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+            </svg>
+          </div>
+          <h3 class="service-title">飲食店経営</h3>
+          <p class="service-desc">
+            心と身体を満たす豊かな食体験を提供。
+            地域に根ざし、人々が集い、笑顔が生まれる空間をプロデュースしています。
+          </p>
+        </div>
+
+        <!-- 資産運用 -->
+        <div class="service-card reveal reveal-delay-6">
+          <div class="service-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="service-title">資産運用・有価証券管理</h3>
+          <p class="service-desc">
+            企業の長期的安定と成長を見据えた有価証券の取得・運用。
+            マクロな視点での資産形成を通じ、強固な経営基盤を構築します。
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       会社概要（COMPANY）
+  ============================================================ -->
+  <section id="company">
+    <div class="company-deco"></div>
+    <div class="container">
+      <div class="company-grid">
+
+        <!-- テキスト情報 -->
+        <div class="company-info reveal">
+          <span class="section-label">Corporate Profile</span>
+          <h2 class="section-title">会社概要</h2>
+
+          <table class="company-table">
+            <tbody>
+              <tr>
+                <th>会社名</th>
+                <td>株式会社Enfel</td>
+              </tr>
+              <tr>
+                <th>代表者</th>
+                <td>西陰 敏晴</td>
+              </tr>
+              <tr>
+                <th>所在地</th>
+                <td>
+                  <span class="address-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>〒064-0927<br />北海道札幌市中央区南27条西13丁目1-12-203</span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <th>資本金</th>
+                <td>100万円</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Google Map -->
+        <div class="map-card reveal reveal-delay-2">
+          <iframe
+            class="map-embed"
+            title="株式会社Enfel 所在地マップ"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2920.0!2d141.3344!3d43.0367!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0b2983f4c3b5e5%3A0x0!2z5YyX5rW35YWD5Lmd5biC5Lit5aSu5Yy65Y2X77yy77yX5p2h5Nib5Nmd77yR77yT5LiB55uu77yR!5e0!3m2!1sja!2sjp!4v1700000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="map-footer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Sapporo Headquarters</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       フッター
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><span>E</span></div>
+          <span class="footer-logo-text">株式会社Enfel</span>
+        </div>
+        <p class="footer-copy">© 2025 Enfel Co., Ltd. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JavaScript
+  ============================================================ -->
+  <script>
+    /* ---- スムーズスクロール ---- */
+    function smoothScroll(e, id) {
+      e.preventDefault();
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth' });
+      // モバイルメニューを閉じる
+      navMobile.classList.remove('open');
+      navToggle.classList.remove('open');
+    }
+
+    /* ---- ナビゲーション スクロール変化 ---- */
+    const navbar    = document.getElementById('navbar');
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    /* ---- ハンバーガーメニュー ---- */
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      navMobile.classList.toggle('open');
+    });
+
+    /* ---- スクロールアニメーション（Intersection Observer） ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
